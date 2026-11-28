@@ -1131,6 +1131,9 @@
 
     // Webhook oficial do Google Apps Script (grava os cadastros na planilha privada do Google Sheets)
     const FORM_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwL0EKXpXVusEihH8vPXHws2H7rFle9yb-YNv1inSV-1aWZXf_P4Yqv1IAFaAB7N3GH/exec';
+
+    const KITS_DATA = {
+      start: {
         title: 'Kit Start (15 peças)',
         price: 'R$ 499,00',
         installment: 'ou 6x de R$ 83,17 sem juros',
@@ -1209,6 +1212,38 @@
       });
 
       // 3. Seleção de Kit -> Sincroniza com Formulário e Rola Suavemente
+      const kitSelect = document.getElementById('kit-select');
+      const summaryTitle = document.getElementById('summary-title');
+      const summaryPrice = document.getElementById('summary-price');
+      const summaryInstallment = document.getElementById('summary-installment');
+      const summaryPix = document.getElementById('summary-pix');
+
+      const updateKitSummary = (kitKey) => {
+        const kit = KITS_DATA[kitKey] || KITS_DATA.empreendedora;
+        summaryTitle.textContent = kit.title;
+        summaryPrice.textContent = kit.price;
+        summaryInstallment.textContent = kit.installment;
+        summaryPix.innerHTML = `5% OFF no Pix: <strong class="text-gold-light">${kit.pix}</strong>`;
+      };
+
+      kitSelect.addEventListener('change', (e) => updateKitSummary(e.target.value));
+
+      document.querySelectorAll('.select-kit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedKit = btn.getAttribute('data-kit');
+          if (selectedKit && KITS_DATA[selectedKit]) {
+            kitSelect.value = selectedKit;
+            updateKitSummary(selectedKit);
+          }
+          const cadastroSection = document.getElementById('cadastro');
+          if (cadastroSection) {
+            cadastroSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      updateKitSummary(kitSelect.value);
+
       // 4. Envio do Formulário + Integração Google Sheets + Checkout
       const form = document.getElementById('revendedora-form');
       const submitBtn = document.getElementById('submit-btn');
