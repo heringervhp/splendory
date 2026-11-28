@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splendory Semijoias — Programa de Revendedoras Parceiras</title>
+  <meta name="description" content="Empreenda com Semijoias de Alto Padrão Banhadas a Ouro 18k e lucre de 100% a 120%. Curadoria pronta, mostruário, embalagens e 1 ano de garantia." />
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Luxo) & Montserrat (UI Moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A1A3A',
+              light: '#122854',
+              dark: '#061126',
+            },
+            gold: {
+              DEFAULT: '#D4B66A',
+              light: '#E3C77F',
+              dark: '#A6843A',
+              pale: '#F5E8C7',
+            },
+            cream: '#FAF8F3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 35px rgba(212, 182, 106, 0.22)',
+            'luxury': '0 20px 50px -15px rgba(10, 26, 58, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gradientes Dourados Metálicos e Efeitos de Luxo */
+    .btn-gold {
+      background: linear-gradient(135deg, #E3C77F 0%, #D4B66A 48%, #A6843A 100%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+    .btn-gold:hover::after {
+      left: 140%;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(212, 182, 106, 0.45);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F5E8C7 0%, #E3C77F 45%, #D4B66A 75%, #A6843A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 72% 35%, rgba(212, 182, 106, 0.16) 0%, rgba(10, 26, 58, 0) 58%),
+                  radial-gradient(circle at 15% 80%, rgba(227, 199, 127, 0.08) 0%, rgba(10, 26, 58, 0) 50%);
+    }
+
+    /* Animação sutil de pulso no botão Play */
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(227, 199, 127, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(227, 199, 127, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(227, 199, 127, 0); }
+    }
+    .play-pulse {
+      animation: pulseGold 2.4s infinite;
+    }
+
+    /* Animações de Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição suave do Accordion FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+
+<body class="font-sans text-navy bg-cream antialiased selection:bg-gold/30 selection:text-navy overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER FIXO (STICKY)                                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo Splendory SVG -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none" aria-label="Splendory Semijoias - Início">
+          <!-- Emblema Geométrico Lapidado Splendory -->
+          <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Pico superior -->
+            <polygon points="60,4 50,24 60,24" fill="#F5E8C7"/>
+            <polygon points="60,4 70,24 60,24" fill="#D4B66A"/>
+            <!-- Asa Esquerda -->
+            <polygon points="4,8 50,24 32,26" fill="#A6843A"/>
+            <polygon points="4,8 32,26 22,30" fill="#F5E8C7"/>
+            <polygon points="32,26 50,24 60,44" fill="#E3C77F"/>
+            <polygon points="22,30 32,26 44,54" fill="#D4B66A"/>
+            <polygon points="32,26 60,44 44,54" fill="#8C6B24"/>
+            <polygon points="50,24 60,24 60,44" fill="#A6843A"/>
+            <!-- Asa Direita -->
+            <polygon points="116,8 70,24 88,26" fill="#D4B66A"/>
+            <polygon points="116,8 88,26 98,30" fill="#8C6B24"/>
+            <polygon points="88,26 70,24 60,44" fill="#F5E8C7"/>
+            <polygon points="98,30 88,26 76,54" fill="#E3C77F"/>
+            <polygon points="88,26 60,44 76,54" fill="#B89644"/>
+            <polygon points="70,24 60,24 60,44" fill="#E3C77F"/>
+            <!-- Corpo / Ponta Inferior -->
+            <polygon points="44,54 60,44 60,68" fill="#F5E8C7"/>
+            <polygon points="76,54 60,44 60,68" fill="#A6843A"/>
+            <polygon points="44,54 60,68 51,82" fill="#B89644"/>
+            <polygon points="76,54 60,68 69,82" fill="#6E5118"/>
+            <polygon points="51,82 60,68 60,106" fill="#E3C77F"/>
+            <polygon points="69,82 60,68 60,106" fill="#C49E48"/>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-sans text-lg sm:text-xl font-medium tracking-[0.26em] text-gold-light">SPLENDORY</span>
+            <span class="font-sans text-[9px] sm:text-[10px] font-light tracking-[0.42em] text-slate-300/80 mt-1">SEMIJOIAS</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wider uppercase text-slate-200">
+          <a href="#por-que" class="hover:text-gold-light transition-colors">Benefícios</a>
+          <a href="#como-funciona" class="hover:text-gold-light transition-colors">Como Funciona</a>
+          <a href="#kits" class="hover:text-gold-light transition-colors">Kits</a>
+          <a href="#faq" class="hover:text-gold-light transition-colors">Dúvidas</a>
+          <a href="https://lista.mercadolivre.com.br/_CustId_1365149576?item_id=MLB5393300267&category_id=MLB457383&seller_id=1365149576&client=recoview-selleritems&recos_listing=true#origin=upp&component=sellerData&typeSeller=classic" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-gold-light hover:text-gold-pale transition-colors">
+            Peças Avulsas
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </nav>
+
+        <!-- Botão CTA Desktop + Menu Hambúrguer Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="#kits" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full btn-gold text-navy font-semibold text-xs uppercase tracking-wider shadow-md">
+            Quero Revender
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg text-gold-light hover:bg-navy-light focus:outline-none" aria-label="Abrir menu de navegação" aria-expanded="false">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark border-t border-gold/20">
+      <div class="px-5 py-5 space-y-3 flex flex-col text-sm font-medium text-slate-200">
+        <a href="#por-que" class="mobile-nav-link py-2 hover:text-gold-light transition-colors">Benefícios</a>
+        <a href="#como-funciona" class="mobile-nav-link py-2 hover:text-gold-light transition-colors">Como Funciona</a>
+        <a href="#kits" class="mobile-nav-link py-2 hover:text-gold-light transition-colors">Kits Iniciais</a>
+        <a href="#faq" class="mobile-nav-link py-2 hover:text-gold-light transition-colors">Dúvidas Frequentes</a>
+        <a href="https://lista.mercadolivre.com.br/_CustId_1365149576?item_id=MLB5393300267&category_id=MLB457383&seller_id=1365149576&client=recoview-selleritems&recos_listing=true#origin=upp&component=sellerData&typeSeller=classic" target="_blank" rel="noopener" class="py-2 text-gold-light inline-flex items-center gap-1.5">
+          Peças Avulsas (Mercado Livre)
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="#kits" class="mobile-nav-link mt-2 text-center py-3 rounded-full btn-gold text-navy font-semibold uppercase tracking-wider text-xs">
+          Quero Revender
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 1 — HERO (ABERTURA + VÍDEO + CTA PRINCIPAL)                   -->
+    <!-- =================================================================== -->
+    <section class="relative bg-navy hero-glow text-white pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Coluna Esquerda: Copy & CTA -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <!-- Selo Superior -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+              PROGRAMA DE REVENDEDORAS PARCEIRAS • TODO O BRASIL
+            </div>
+
+            <!-- Headline H1 -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-semibold leading-[1.1] tracking-tight text-white mb-6">
+              Empreenda com Semijoias de Alto Padrão Banhadas a <span class="text-gold-gradient italic">Ouro 18k</span> e Lucre de <span class="text-gold-gradient">100% a 120%</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-light">
+              Comece seu próprio negócio com curadoria pronta para vender, mostruário, embalagens de entrega e <strong class="text-white font-medium">1 ano de garantia</strong>. Sem burocracia, sem metas abusivas e com pagamento facilitado via Mercado Pago.
+            </p>
+
+            <!-- Botão CTA Principal -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-9">
+              <a href="#kits" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full btn-gold text-navy font-bold text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow">
+                Quero Conhecer os Kits e Me Cadastrar
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+            </div>
+
+            <!-- Barra de Confiança -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 pt-6 border-t border-gold/20 text-xs sm:text-[13px] text-slate-200 max-w-2xl mx-auto lg:mx-0">
+              <div class="flex items-center justify-center lg:justify-start gap-2">
+                <span class="text-gold-light">✦</span>
+                <span>Banho em Ouro 18k</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-2">
+                <span class="text-gold-light">✦</span>
+                <span>Tecnologia Hipoalergênica + Verniz Protetor</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-2">
+                <span class="text-gold-light">✦</span>
+                <span>1 Ano de Garantia</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-2">
+                <span class="text-gold-light">✦</span>
+                <span>Pagamento Seguro via Mercado Pago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Espaço para Vídeo Curto de Luxo -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md">
+              <div
+                id="open-video-btn"
+                role="button"
+                tabindex="0"
+                aria-label="Assistir vídeo de apresentação do Kit Splendory"
+                class="group relative aspect-[4/5] sm:aspect-video lg:aspect-[4/5] rounded-2xl overflow-hidden border border-gold/40 bg-gradient-to-br from-navy-light via-navy-dark to-[#181510] shadow-gold-glow cursor-pointer flex flex-col items-center justify-center p-6 text-center transition-transform duration-300 hover:scale-[1.01]"
+              >
+                <!-- Textura sutil de veludo / reflexo dourado -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(227,199,127,0.22),transparent_65%)] pointer-events-none"></div>
+                <div class="absolute inset-3 rounded-xl border border-gold/20 pointer-events-none"></div>
+
+                <!-- Emblema discreto no topo -->
+                <div class="relative z-10 mb-5 opacity-90">
+                  <svg class="w-14 h-14 mx-auto" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="60,4 50,24 60,24" fill="#F5E8C7"/>
+                    <polygon points="60,4 70,24 60,24" fill="#D4B66A"/>
+                    <polygon points="4,8 50,24 32,26" fill="#A6843A"/>
+                    <polygon points="4,8 32,26 22,30" fill="#F5E8C7"/>
+                    <polygon points="32,26 50,24 60,44" fill="#E3C77F"/>
+                    <polygon points="22,30 32,26 44,54" fill="#D4B66A"/>
+                    <polygon points="32,26 60,44 44,54" fill="#8C6B24"/>
+                    <polygon points="50,24 60,24 60,44" fill="#A6843A"/>
+                    <polygon points="116,8 70,24 88,26" fill="#D4B66A"/>
+                    <polygon points="116,8 88,26 98,30" fill="#8C6B24"/>
+                    <polygon points="88,26 70,24 60,44" fill="#F5E8C7"/>
+                    <polygon points="98,30 88,26 76,54" fill="#E3C77F"/>
+                    <polygon points="88,26 60,44 76,54" fill="#B89644"/>
+                    <polygon points="70,24 60,24 60,44" fill="#E3C77F"/>
+                    <polygon points="44,54 60,44 60,68" fill="#F5E8C7"/>
+                    <polygon points="76,54 60,44 60,68" fill="#A6843A"/>
+                    <polygon points="44,54 60,68 51,82" fill="#B89644"/>
+                    <polygon points="76,54 60,68 69,82" fill="#6E5118"/>
+                    <polygon points="51,82 60,68 60,106" fill="#E3C77F"/>
+                    <polygon points="69,82 60,68 60,106" fill="#C49E48"/>
+                  </svg>
+                </div>
+
+                <!-- Botão Play Dourado Animado -->
+                <div class="relative z-10 w-20 h-20 rounded-full btn-gold flex items-center justify-center play-pulse mb-6 group-hover:scale-110 transition-transform">
+                  <svg class="w-8 h-8 text-navy ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+
+                <!-- Rótulo do Vídeo -->
+                <div class="relative z-10">
+                  <span class="inline-block px-3 py-1 rounded-full bg-navy/80 border border-gold/30 text-gold-light text-[11px] font-semibold uppercase tracking-widest mb-2">
+                    Assista (40 seg)
+                  </span>
+                  <h2 class="font-serif text-2xl sm:text-3xl text-white font-semibold">
+                    Conheça o Kit Splendory
+                  </h2>
+                  <p class="text-xs text-slate-300 mt-2 max-w-xs mx-auto leading-relaxed">
+                    Veja de perto o brilho real do banho Ouro 18k, o mostruário e as embalagens de entrega.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 2 — POR QUE REVENDER SPLENDORY? (QUEBRA DE OBJEÇÃO)           -->
+    <!-- =================================================================== -->
+    <section id="por-que" class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <span class="text-gold-dark text-xs font-semibold uppercase tracking-[0.22em]">Alto Padrão de Durabilidade</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mt-3 mb-5 leading-tight">
+            Fuja da guerra de preços de bijuterias. Venda qualidade que se paga no primeiro olhar.
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Fundada em 2024 em Brasília/DF, a <strong class="text-navy font-semibold">Splendory Semijoias</strong> nasceu para unir sofisticação, acabamento de joalheria e preço justo. Enquanto marketplaces competem por preço com peças que escurecem em semanas, nossas revendedoras oferecem atendimento próximo e semijoias com alto padrão de durabilidade.
+          </p>
+        </div>
+
+        <!-- 4 Cards de Benefícios -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/30 shadow-luxury hover:border-gold transition-all duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.5 6.5L12 22 8.5 8.5 12 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Banho em Ouro 18k de Alto Padrão</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Acabamento refinado com brilho intenso e tonalidade fiel à alta joalheria, valorizando cada peça na primeira apresentação.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/30 shadow-luxury hover:border-gold transition-all duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Verniz de Alta Proteção</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Camada seladora especial que protege o brilho, aumenta a resistência ao uso diário e prolonga a beleza da semijoia.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/30 shadow-luxury hover:border-gold transition-all duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Tecnologia Hipoalergênica</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Desenvolvida pensando no conforto de peles sensíveis, garantindo segurança para suas clientes usarem o dia inteiro.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/30 shadow-luxury hover:border-gold transition-all duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">1 Ano de Garantia</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Certificado oficial com <strong class="text-navy">1 ano de garantia</strong> contra defeitos de fabricação, elevando a confiança na venda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 3 — COMO FUNCIONA (3 PASSOS SIMPLES)                          -->
+    <!-- =================================================================== -->
+    <section id="como-funciona" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+          <span class="text-gold-dark text-xs font-semibold uppercase tracking-[0.22em]">Simples e Sem Burocracia</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mt-3 leading-tight">
+            Do cadastro às suas primeiras vendas em 3 passos
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Passo 01 -->
+          <div class="reveal relative bg-cream rounded-2xl p-8 border border-gold/25 flex flex-col">
+            <span class="font-serif text-6xl font-bold text-gold/45 leading-none mb-4">01</span>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-3">
+              Escolha seu Kit e faça seu cadastro
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Preencha seus dados abaixo e selecione o kit ideal para o seu momento. No primeiro pedido, nossa equipe monta uma <strong class="text-navy">curadoria fechada com as peças de maior giro</strong> para acelerar suas vendas.
+            </p>
+          </div>
+
+          <!-- Passo 02 -->
+          <div class="reveal relative bg-cream rounded-2xl p-8 border border-gold/25 flex flex-col">
+            <span class="font-serif text-6xl font-bold text-gold/45 leading-none mb-4">02</span>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-3">
+              Receba tudo pronto para vender
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Após a confirmação do pagamento, seu kit é postado em até <strong class="text-navy">7 dias úteis</strong> já acompanhado de mostruário, embalagens de entrega para suas clientes, certificados de garantia e acesso ao nosso material visual oficial.
+            </p>
+          </div>
+
+          <!-- Passo 03 -->
+          <div class="reveal relative bg-cream rounded-2xl p-8 border border-gold/25 flex flex-col">
+            <span class="font-serif text-6xl font-bold text-gold/45 leading-none mb-4">03</span>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-3">
+              Lucre, atualize e expanda
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Venda no seu ritmo e fique com o lucro direto. A partir da sua primeira reposição, você recebe acesso ao nosso <strong class="text-navy">catálogo exclusivo para revendedoras</strong> para escolher peças específicas, atualizar seu mostruário e migrar para kits maiores.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 4 — ESCOLHA SEU KIT INICIAL (ANCORAGEM EM 3 OPÇÕES)           -->
+    <!-- =================================================================== -->
+    <section id="kits" class="py-20 lg:py-28 bg-navy text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,182,106,0.14),transparent_60%)] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+          <span class="text-gold-light text-xs font-semibold uppercase tracking-[0.22em]">Kits Oficiais de Revenda</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mt-3 mb-4 leading-tight">
+            Escolha o Kit ideal para começar (ou expandir) suas vendas
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-light">
+            Todos os kits incluem peças banhadas a Ouro 18k, mostruário, embalagens para entrega ao cliente, certificados de 1 ano de garantia e material digital oficial.
+          </p>
+        </div>
+
+        <!-- Grid dos 3 Kits -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+          <!-- KIT 1: START -->
+          <div class="reveal bg-navy-light/60 backdrop-blur-sm rounded-3xl p-8 border border-gold/25 flex flex-col justify-between transition-all duration-300 hover:border-gold/60">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold-light">Para Começar</span>
+                <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-slate-200">15 peças selecionadas</span>
+              </div>
+              <h3 class="font-serif text-3xl font-semibold text-white mb-5">Kit Start</h3>
+
+              <div class="pb-6 mb-6 border-b border-gold/20">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm text-slate-300">R$</span>
+                  <span class="text-4xl font-bold text-white">499,00</span>
+                </div>
+                <p class="text-gold-light text-sm font-medium mt-2">
+                  6x de R$ 83,17 sem juros
+                </p>
+                <p class="text-slate-300 text-xs mt-1">
+                  ou 5% OFF no Pix: <strong class="text-white">R$ 474,05</strong>
+                </p>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Custo por peça</span>
+                  <span class="font-semibold text-white">R$ 33,27</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Potencial de Revenda</span>
+                  <span class="font-semibold text-white">R$ 1.000 a R$ 1.150</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Lucro Estimado</span>
+                  <span class="font-bold text-gold-light">~R$ 500 a R$ 650</span>
+                </li>
+                <li class="pt-1 flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                  <span class="text-gold-light mt-0.5">✦</span>
+                  <span><strong class="text-white">Incluso:</strong> Mostruário + Embalagens + Garantia + Fotos oficiais</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-kit="start"
+              class="select-kit-btn w-full py-3.5 px-6 rounded-full border border-gold text-gold-light hover:bg-gold hover:text-navy font-bold text-xs uppercase tracking-wider transition-all duration-200"
+            >
+              Escolher Kit Start
+            </button>
+          </div>
+
+          <!-- KIT 2: EMPREENDEDORA (DESTAQUE / MAIS ESCOLHIDO) -->
+          <div class="reveal relative bg-gradient-to-b from-[#162D5E] to-navy-dark rounded-3xl p-8 border-2 border-gold shadow-gold-glow flex flex-col justify-between lg:-translate-y-3">
+            <!-- Selo Mais Escolhido -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-gold text-navy text-[11px] font-bold uppercase tracking-widest shadow-lg">
+                ⭐ Mais Escolhido
+              </span>
+            </div>
+
+            <div class="pt-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold-light">Melhor Custo-Benefício</span>
+                <span class="text-xs px-3 py-1 rounded-full bg-gold/20 text-gold-pale font-medium">30 peças variadas</span>
+              </div>
+              <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-5">Kit Empreendedora</h3>
+
+              <div class="pb-6 mb-6 border-b border-gold/30">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm text-gold-light">R$</span>
+                  <span class="text-5xl font-bold text-gold-gradient">899,00</span>
+                </div>
+                <p class="text-gold-light text-sm font-semibold mt-2">
+                  6x de R$ 149,83 sem juros
+                </p>
+                <p class="text-slate-200 text-xs mt-1">
+                  ou 5% OFF no Pix: <strong class="text-white">R$ 854,05</strong>
+                </p>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-100 mb-8">
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-300">Custo por peça</span>
+                  <span class="font-semibold text-white">R$ 29,97</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-300">Potencial de Revenda</span>
+                  <span class="font-semibold text-white">R$ 1.800 a R$ 2.100</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-300">Lucro Estimado</span>
+                  <span class="font-bold text-gold-light text-base">~R$ 900 a R$ 1.200</span>
+                </li>
+                <li class="pt-1 flex items-start gap-2.5 text-xs text-slate-200 leading-relaxed">
+                  <span class="text-gold-light mt-0.5">✦</span>
+                  <span><strong class="text-white">Incluso:</strong> Tudo do Start + Maior mix de combinações</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-kit="empreendedora"
+              class="select-kit-btn w-full py-4 px-6 rounded-full btn-gold text-navy font-bold text-xs uppercase tracking-wider shadow-lg"
+            >
+              Escolher Empreendedora
+            </button>
+          </div>
+
+          <!-- KIT 3: BOUTIQUE -->
+          <div class="reveal bg-navy-light/60 backdrop-blur-sm rounded-3xl p-8 border border-gold/25 flex flex-col justify-between transition-all duration-300 hover:border-gold/60">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-widest text-gold-light">Máxima Margem</span>
+                <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-slate-200">50 peças completas</span>
+              </div>
+              <h3 class="font-serif text-3xl font-semibold text-white mb-5">Kit Boutique</h3>
+
+              <div class="pb-6 mb-6 border-b border-gold/20">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm text-slate-300">R$</span>
+                  <span class="text-4xl font-bold text-white">1.299,00</span>
+                </div>
+                <p class="text-gold-light text-sm font-medium mt-2">
+                  6x de R$ 216,50 sem juros
+                </p>
+                <p class="text-slate-300 text-xs mt-1">
+                  ou 5% OFF no Pix: <strong class="text-white">R$ 1.234,05</strong>
+                </p>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Custo por peça</span>
+                  <span class="font-semibold text-white">R$ 25,98</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Potencial de Revenda</span>
+                  <span class="font-semibold text-white">R$ 2.600 a R$ 3.100</span>
+                </li>
+                <li class="flex justify-between gap-2 border-b border-white/10 pb-2.5">
+                  <span class="text-slate-400">Lucro Estimado</span>
+                  <span class="font-bold text-gold-light">~R$ 1.300 a R$ 1.800</span>
+                </li>
+                <li class="pt-1 flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                  <span class="text-gold-light mt-0.5">✦</span>
+                  <span><strong class="text-white">Incluso:</strong> Tudo do Empreendedora + Melhor custo unitário</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-kit="boutique"
+              class="select-kit-btn w-full py-3.5 px-6 rounded-full border border-gold text-gold-light hover:bg-gold hover:text-navy font-bold text-xs uppercase tracking-wider transition-all duration-200"
+            >
+              Escolher Kit Boutique
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Observação abaixo dos cards -->
+        <p class="text-center text-xs sm:text-sm text-slate-300 mt-10 max-w-2xl mx-auto">
+          Pagamento processado com segurança pelo <strong class="text-white">Mercado Pago</strong>. Também parcelamos em até 12x no cartão (com juros da operadora).
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 5 — PROVA SOCIAL (O QUE DIZEM NOSSAS CLIENTES)                -->
+    <!-- =================================================================== -->
+    <section class="py-20 lg:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+          <span class="text-gold-dark text-xs font-semibold uppercase tracking-[0.22em]">Aprovação Real</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mt-3 leading-tight">
+            Peças que encantam na primeira apresentação
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Depoimento 1 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/25 shadow-luxury flex flex-col justify-between">
+            <div>
+              <div class="text-gold text-sm tracking-widest mb-4" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="font-serif text-xl italic text-navy leading-snug mb-5">
+                “Peças lindas e acabamento impecável.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy">Marina A.</span>
+              <span class="text-[11px] text-gold-dark">Cliente Splendory</span>
+            </div>
+          </div>
+
+          <!-- Depoimento 2 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/25 shadow-luxury flex flex-col justify-between">
+            <div>
+              <div class="text-gold text-sm tracking-widest mb-4" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="font-serif text-xl italic text-navy leading-snug mb-5">
+                “Qualidade acima das expectativas.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy">Patrícia M.</span>
+              <span class="text-[11px] text-gold-dark">Cliente Splendory</span>
+            </div>
+          </div>
+
+          <!-- Depoimento 3 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/25 shadow-luxury flex flex-col justify-between">
+            <div>
+              <div class="text-gold text-sm tracking-widest mb-4" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="font-serif text-xl italic text-navy leading-snug mb-5">
+                “Recebi muitos elogios usando a coleção.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy">Fernanda S.</span>
+              <span class="text-[11px] text-gold-dark">Cliente Splendory</span>
+            </div>
+          </div>
+
+          <!-- Depoimento 4 -->
+          <div class="reveal bg-white rounded-2xl p-7 border border-gold/25 shadow-luxury flex flex-col justify-between">
+            <div>
+              <div class="text-gold text-sm tracking-widest mb-4" aria-label="5 de 5 estrelas">★★★★★</div>
+              <p class="font-serif text-xl italic text-navy leading-snug mb-5">
+                “Todas as minhas amigas querem saber onde eu comprei tudo que uso da Splendory.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-gold/15 flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy">Rafaela P.</span>
+              <span class="text-[11px] text-gold-dark">Cliente Splendory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 6 — FORMULÁRIO DE CADASTRO + CHECKOUT                         -->
+    <!-- =================================================================== -->
+    <section id="cadastro" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal rounded-3xl border border-gold/40 bg-cream p-6 sm:p-10 lg:p-12 shadow-luxury relative overflow-hidden">
+          <!-- Detalhe superior dourado -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></div>
+
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-gold-dark text-xs font-semibold uppercase tracking-[0.22em]">Cadastro Rápido</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy mt-2 mb-3 leading-tight">
+              Garanta seu Kit e torne-se uma Revendedora Parceira Splendory
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Preencha seus dados em menos de 1 minuto para liberar o link seguro de pagamento do Mercado Pago e receber o <strong class="text-navy">Manual Oficial da Revendedora Splendory</strong>.
+            </p>
+          </div>
+
+          <form id="revendedora-form" class="space-y-6" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Nome Completo -->
+              <div>
+                <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  Nome Completo *
+                </label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  required
+                  placeholder="Digite seu nome completo"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition"
+                />
+              </div>
+
+              <!-- E-mail -->
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  E-mail *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="seuemail@exemplo.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition"
+                />
+              </div>
+
+              <!-- Instagram ou LinkedIn -->
+              <div>
+                <label for="perfil" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  Seu perfil no Instagram (@) ou LinkedIn *
+                </label>
+                <input
+                  type="text"
+                  id="perfil"
+                  name="perfil"
+                  required
+                  placeholder="Ex.: @seuperfil ou linkedin.com/in/voce"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition"
+                />
+                <p class="text-[11px] text-slate-500 mt-1.5">Nosso canal oficial de acompanhamento.</p>
+              </div>
+
+              <!-- Cidade / UF -->
+              <div>
+                <label for="cidade" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                  Cidade / UF *
+                </label>
+                <input
+                  type="text"
+                  id="cidade"
+                  name="cidade"
+                  required
+                  placeholder="Ex.: Brasília / DF"
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Seletor de Kit -->
+            <div>
+              <label for="kit-select" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2">
+                Qual kit você escolheu? *
+              </label>
+              <select
+                id="kit-select"
+                name="kit"
+                required
+                class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy text-sm font-medium focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition"
+              >
+                <option value="start">Kit Start — 15 peças selecionadas (R$ 499,00)</option>
+                <option value="empreendedora" selected>Kit Empreendedora ⭐ — 30 peças variadas (R$ 899,00)</option>
+                <option value="boutique">Kit Boutique — 50 peças completas (R$ 1.299,00)</option>
+              </select>
+            </div>
+
+            <!-- Resumo Dinâmico do Kit Selecionado -->
+            <div class="rounded-2xl bg-navy text-white p-5 sm:p-6 border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-gold-light font-semibold">Resumo do seu pedido</span>
+                <h4 id="summary-title" class="font-serif text-2xl font-semibold text-white mt-0.5">
+                  Kit Empreendedora (30 peças)
+                </h4>
+                <p id="summary-pix" class="text-xs text-slate-300 mt-1">
+                  5% OFF no Pix: <strong class="text-gold-light">R$ 854,05</strong>
+                </p>
+              </div>
+              <div class="sm:text-right border-t sm:border-t-0 border-gold/20 pt-3 sm:pt-0">
+                <div id="summary-price" class="text-2xl font-bold text-gold-light">R$ 899,00</div>
+                <div id="summary-installment" class="text-xs text-slate-200 mt-0.5">ou 6x de R$ 149,83 sem juros</div>
+              </div>
+            </div>
+
+            <!-- Alerta de Erro de Validação (Inline, sem alert()) -->
+            <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-xs sm:text-sm font-medium">
+              Por favor, preencha todos os campos obrigatórios corretamente para continuar.
+            </div>
+
+            <!-- Botão Final -->
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full py-4 px-6 rounded-full btn-gold text-navy font-bold text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow disabled:opacity-70 disabled:cursor-not-allowed"
+            >
+              Concluir Cadastro e Ir para o Pagamento
+            </button>
+
+            <!-- Microcopy de Segurança -->
+            <p class="text-center text-xs text-slate-500 flex items-center justify-center gap-1.5">
+              <span>🔒</span>
+              <span>Seus dados estão protegidos pela LGPD. Após o cadastro, você será direcionada ao ambiente seguro do Mercado Pago.</span>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOBRA 7 — PERGUNTAS FREQUENTES (FAQ)                                -->
+    <!-- =================================================================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-gold-dark text-xs font-semibold uppercase tracking-[0.22em]">Tire suas Dúvidas</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy mt-3">
+            Perguntas Frequentes
+          </h2>
+        </div>
+
+        <div class="space-y-4 reveal" id="faq-accordion">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+              <span class="font-semibold text-navy text-sm sm:text-base">Posso escolher as peças do meu primeiro kit?</span>
+              <svg class="faq-icon w-5 h-5 text-gold-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                No primeiro pedido, o kit segue com nossa <strong class="text-navy">curadoria fechada de alto giro</strong> (peças campeãs de venda), garantindo um mix equilibrado que facilita suas primeiras vendas. A partir da atualização de mostruário e novas compras, você escolhe as peças diretamente no nosso catálogo exclusivo para revendedoras.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+              <span class="font-semibold text-navy text-sm sm:text-base">Preciso ter CNPJ ou experiência prévia?</span>
+              <svg class="faq-icon w-5 h-5 text-gold-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Não. Você pode começar como pessoa física (CPF) ou MEI/PJ, no seu próprio ritmo. Você receberá o Manual de Treinamento Splendory com roteiros de abordagem e dicas de vendas.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+              <span class="font-semibold text-navy text-sm sm:text-base">Qual o prazo de envio do meu kit?</span>
+              <svg class="faq-icon w-5 h-5 text-gold-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Após a confirmação do pagamento, realizamos a conferência, montagem do mostruário e postagem em até <strong class="text-navy">7 dias úteis</strong>, com código de rastreio.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+              <span class="font-semibold text-navy text-sm sm:text-base">Como funciona a garantia de 1 ano?</span>
+              <svg class="faq-icon w-5 h-5 text-gold-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Todas as peças possuem 1 ano de garantia contra defeitos de fabricação. Caso alguma cliente precise acionar, basta enviar o comprovante e as fotos pelos nossos canais oficiais — a análise é concluída em até <strong class="text-navy">30 dias corridos</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white rounded-2xl border border-gold/25 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+              <span class="font-semibold text-navy text-sm sm:text-base">Como tiro dúvidas antes ou depois da compra?</span>
+              <svg class="faq-icon w-5 h-5 text-gold-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Nosso atendimento oficial para revendedoras acontece diretamente pelo <a href="https://instagram.com/splendory.joias" target="_blank" rel="noopener noreferrer" class="text-gold-dark font-semibold underline hover:text-navy">Instagram (@splendory.joias)</a> e pelo <a href="https://www.linkedin.com/company/splendory" target="_blank" rel="noopener noreferrer" class="text-gold-dark font-semibold underline hover:text-navy">LinkedIn da Splendory</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ (FOOTER)                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy text-slate-300 border-t border-gold/25 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-gold/15 items-center">
+
+        <!-- Marca -->
+        <div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="60,4 50,24 60,24" fill="#F5E8C7"/>
+              <polygon points="60,4 70,24 60,24" fill="#D4B66A"/>
+              <polygon points="4,8 50,24 32,26" fill="#A6843A"/>
+              <polygon points="4,8 32,26 22,30" fill="#F5E8C7"/>
+              <polygon points="32,26 50,24 60,44" fill="#E3C77F"/>
+              <polygon points="22,30 32,26 44,54" fill="#D4B66A"/>
+              <polygon points="32,26 60,44 44,54" fill="#8C6B24"/>
+              <polygon points="50,24 60,24 60,44" fill="#A6843A"/>
+              <polygon points="116,8 70,24 88,26" fill="#D4B66A"/>
+              <polygon points="116,8 88,26 98,30" fill="#8C6B24"/>
+              <polygon points="88,26 70,24 60,44" fill="#F5E8C7"/>
+              <polygon points="98,30 88,26 76,54" fill="#E3C77F"/>
+              <polygon points="88,26 60,44 76,54" fill="#B89644"/>
+              <polygon points="70,24 60,24 60,44" fill="#E3C77F"/>
+              <polygon points="44,54 60,44 60,68" fill="#F5E8C7"/>
+              <polygon points="76,54 60,44 60,68" fill="#A6843A"/>
+              <polygon points="44,54 60,68 51,82" fill="#B89644"/>
+              <polygon points="76,54 60,68 69,82" fill="#6E5118"/>
+              <polygon points="51,82 60,68 60,106" fill="#E3C77F"/>
+              <polygon points="69,82 60,68 60,106" fill="#C49E48"/>
+            </svg>
+            <div class="flex flex-col leading-none text-left">
+              <span class="font-sans text-lg font-medium tracking-[0.26em] text-gold-light">SPLENDORY</span>
+              <span class="font-sans text-[9px] font-light tracking-[0.42em] text-slate-300/80 mt-1">SEMIJOIAS</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Splendory Semijoias — Brasília/DF • Desde 2024
+          </p>
+        </div>
+
+        <!-- Links Oficiais (Sem WhatsApp e Sem Catálogo Interno) -->
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <a href="https://www.splendory.com.br" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-start gap-3 p-3 rounded-xl bg-navy-light/50 border border-gold/15 hover:border-gold/50 hover:text-gold-light transition">
+            <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            <span>www.splendory.com.br</span>
+          </a>
+
+          <a href="https://lista.mercadolivre.com.br/_CustId_1365149576?item_id=MLB5393300267&category_id=MLB457383&seller_id=1365149576&client=recoview-selleritems&recos_listing=true#origin=upp&component=sellerData&typeSeller=classic" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-start gap-3 p-3 rounded-xl bg-navy-light/50 border border-gold/15 hover:border-gold/50 hover:text-gold-light transition">
+            <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>Peças Avulsas (Mercado Livre)</span>
+          </a>
+
+          <a href="https://www.instagram.com/splendory.joias" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-start gap-3 p-3 rounded-xl bg-navy-light/50 border border-gold/15 hover:border-gold/50 hover:text-gold-light transition">
+            <svg class="w-4 h-4 text-gold-light shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span>@splendory.joias</span>
+          </a>
+
+          <a href="https://www.linkedin.com/company/splendory/" target="_blank" rel="noopener" class="flex items-center justify-center md:justify-start gap-3 p-3 rounded-xl bg-navy-light/50 border border-gold/15 hover:border-gold/50 hover:text-gold-light transition">
+            <svg class="w-4 h-4 text-gold-light shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>linkedin.com/company/splendory</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-8 text-center text-xs text-slate-400">
+        © 2026 Splendory Semijoias. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE VÍDEO (PRONTO PARA INSERIR YOUTUBE / VIMEO / MP4)            -->
+  <!-- ===================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="relative w-full max-w-2xl bg-navy rounded-3xl border border-gold/40 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gold/20">
+        <h3 id="video-modal-title" class="font-serif text-2xl text-gold-light font-semibold">Apresentação do Kit Splendory</h3>
+        <button id="close-video-modal" type="button" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition" aria-label="Fechar vídeo">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <!-- =================================================================
+             COLE AQUI O CÓDIGO <iframe> DO YOUTUBE QUANDO O VÍDEO ESTIVER PRONTO
+             Substitua toda a <div> abaixo pelo código abaixo (trocando SEU_ID):
+             <div class="aspect-video rounded-2xl overflow-hidden border border-gold/25">
+               <iframe class="w-full h-full" src="https://www.youtube.com/embed/SEU_ID" title="Apresentação Kit Splendory" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+             </div>
+             ================================================================= -->
+        <div class="aspect-video rounded-2xl bg-navy-dark border border-gold/25 flex flex-col items-center justify-center p-6 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold-light text-[11px] font-semibold uppercase tracking-widest mb-3">
+            Vídeo de Apresentação em Breve
+          </span>
+          <p class="text-white font-serif text-xl sm:text-2xl italic max-w-lg mb-3">
+            “Na Splendory, você recebe um kit curado com nossas peças de maior giro, mostruário, embalagens e 1 ano de garantia. É abrir, apresentar e começar a lucrar.”
+          </p>
+          <p class="text-xs text-slate-400 max-w-md">
+            Em breve você poderá assistir aqui ao vídeo oficial apresentando o brilho das peças, o mostruário de veludo e as embalagens de entrega.
+          </p>
+        </div>
+        <div class="mt-5 flex justify-end">
+          <a href="#kits" id="video-cta-btn" class="inline-flex items-center justify-center px-6 py-3 rounded-full btn-gold text-navy font-bold text-xs uppercase tracking-wider">
+            Ver Opções de Kits
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMAÇÃO DE CADASTRO + LINK MERCADO PAGO                  -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="relative w-full max-w-lg bg-white rounded-3xl border-2 border-gold shadow-2xl overflow-hidden text-navy">
+      <div class="bg-navy px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-gold text-navy flex items-center justify-center font-bold text-sm">✓</span>
+          <h3 id="checkout-modal-title" class="font-serif text-2xl text-white font-semibold">Cadastro Confirmado!</h3>
+        </div>
+        <button id="close-checkout-modal" type="button" class="p-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition" aria-label="Fechar janela">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center">
+        <p class="text-sm sm:text-base text-slate-600 mb-5">
+          Olá, <strong id="modal-lead-name" class="text-navy"></strong>! Seu cadastro foi registrado com sucesso na base oficial da <strong class="text-navy">Splendory Semijoias</strong>.
+        </p>
+
+        <div class="rounded-2xl bg-cream border border-gold/35 p-4 mb-6 text-left">
+          <div class="text-[11px] uppercase tracking-wider text-gold-dark font-semibold">Kit Selecionado</div>
+          <div id="modal-kit-name" class="font-serif text-xl font-semibold text-navy mt-0.5"></div>
+          <div id="modal-kit-price" class="text-sm text-slate-700 mt-1"></div>
+        </div>
+
+        <a
+          id="modal-mp-link"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="hidden w-full items-center justify-center gap-2 py-4 px-6 rounded-full btn-gold text-navy font-bold text-xs sm:text-sm uppercase tracking-wider shadow-gold-glow mb-4"
+        >
+          Ir para o Pagamento Seguro (Mercado Pago)
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+
+        <div id="modal-pending-notice" class="rounded-xl bg-navy/5 border border-gold/30 p-4 mb-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Nossa equipe entrará em contato pelo seu perfil informado para enviar o link seguro de pagamento do Mercado Pago e o <strong class="text-navy">Manual Oficial da Revendedora Splendory</strong>.
+        </div>
+
+        <p class="text-xs text-slate-500 mb-4">
+          Acompanhe ou tire dúvidas diretamente pelos nossos canais oficiais:
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://www.instagram.com/splendory.joias" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-navy/20 text-xs font-semibold text-navy hover:border-gold hover:bg-cream transition">
+            Instagram @splendory.joias
+          </a>
+          <a href="https://www.linkedin.com/company/splendory/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-navy/20 text-xs font-semibold text-navy hover:border-gold hover:bg-cream transition">
+            LinkedIn Splendory
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT — CONFIGURAÇÃO, INTERATIVIDADE E FUNIL                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURAÇÃO DA SPLENDORY (LINKS DE CHECKOUT E PLANILHA DE LEADS)
+     * =========================================================================
+     */
+    const MERCADO_PAGO_LINKS = {
+      start: '',          // Cole aqui o link real do Mercado Pago para o Kit Start (R$ 499,00)
+      empreendedora: '',  // Cole aqui o link real do Mercado Pago para o Kit Empreendedora (R$ 899,00)
+      boutique: '',       // Cole aqui o link real do Mercado Pago para o Kit Boutique (R$ 1.299,00)
+    };
+
+    // Webhook oficial do Google Apps Script (grava os cadastros na planilha privada do Google Sheets)
+    const FORM_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwL0EKXpXVusEihH8vPXHws2H7rFle9yb-YNv1inSV-1aWZXf_P4Yqv1IAFaAB7N3GH/exec';
+        title: 'Kit Start (15 peças)',
+        price: 'R$ 499,00',
+        installment: 'ou 6x de R$ 83,17 sem juros',
+        pix: 'R$ 474,05',
+      },
+      empreendedora: {
+        title: 'Kit Empreendedora (30 peças)',
+        price: 'R$ 899,00',
+        installment: 'ou 6x de R$ 149,83 sem juros',
+        pix: 'R$ 854,05',
+      },
+      boutique: {
+        title: 'Kit Boutique (50 peças)',
+        price: 'R$ 1.299,00',
+        installment: 'ou 6x de R$ 216,50 sem juros',
+        pix: 'R$ 1.234,05',
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menu Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (forceClose || isOpen) {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          hamburgerIcon.classList.add('hidden');
+          closeIcon.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      };
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 2. Modal de Vídeo
+      const openVideoBtn = document.getElementById('open-video-btn');
+      const videoModal = document.getElementById('video-modal');
+      const closeVideoModal = document.getElementById('close-video-modal');
+      const videoCtaBtn = document.getElementById('video-cta-btn');
+
+      const openModal = (modalEl) => {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeModal = (modalEl) => {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      openVideoBtn.addEventListener('click', () => openModal(videoModal));
+      openVideoBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(videoModal);
+        }
+      });
+      closeVideoModal.addEventListener('click', () => closeModal(videoModal));
+      videoCtaBtn.addEventListener('click', () => closeModal(videoModal));
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeModal(videoModal);
+      });
+
+      // 3. Seleção de Kit -> Sincroniza com Formulário e Rola Suavemente
+      // 4. Envio do Formulário + Integração Google Sheets + Checkout
+      const form = document.getElementById('revendedora-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const formError = document.getElementById('form-error');
+      const checkoutModal = document.getElementById('checkout-modal');
+      const closeCheckoutModal = document.getElementById('close-checkout-modal');
+      const modalLeadName = document.getElementById('modal-lead-name');
+      const modalKitName = document.getElementById('modal-kit-name');
+      const modalKitPrice = document.getElementById('modal-kit-price');
+      const modalMpLink = document.getElementById('modal-mp-link');
+      const modalPendingNotice = document.getElementById('modal-pending-notice');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const perfil = document.getElementById('perfil').value.trim();
+        const cidade = document.getElementById('cidade').value.trim();
+        const kitKey = kitSelect.value;
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!nome || !emailValid || !perfil || !cidade) {
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Registrando seu cadastro...';
+
+        const kit = KITS_DATA[kitKey] || KITS_DATA.empreendedora;
+
+        // Envio para Google Sheets via Apps Script (mode: 'no-cors' evita erro de CORS)
+        if (FORM_WEBHOOK_URL) {
+          try {
+            await fetch(FORM_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                nome,
+                email,
+                perfil,
+                cidade,
+                kit: kit.title,
+              }),
+            });
+          } catch (err) {
+            console.warn('Falha ao enviar para o Google Sheets:', err);
+          }
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+
+        const mpUrl = (MERCADO_PAGO_LINKS[kitKey] || '').trim();
+        const hasValidMpLink = mpUrl && mpUrl !== '#';
+
+        // Se o link real do Mercado Pago já estiver configurado, redireciona automaticamente
+        if (hasValidMpLink) {
+          window.location.href = mpUrl;
+          return;
+        }
+
+        // Enquanto o link do Mercado Pago estiver pendente, exibe o modal de confirmação elegante
+        modalLeadName.textContent = nome.split(' ')[0];
+        modalKitName.textContent = kit.title;
+        modalKitPrice.textContent = `${kit.price} (${kit.installment} ou ${kit.pix} no Pix)`;
+
+        modalMpLink.classList.add('hidden');
+        modalMpLink.classList.remove('inline-flex');
+        modalPendingNotice.classList.remove('hidden');
+
+        form.reset();
+        kitSelect.value = kitKey;
+        updateKitSummary(kitKey);
+        openModal(checkoutModal);
+      });
+
+      closeCheckoutModal.addEventListener('click', () => closeModal(checkoutModal));
+      checkoutModal.addEventListener('click', (e) => {
+        if (e.target === checkoutModal) closeModal(checkoutModal);
+      });
+
+      // 5. Accordion FAQ
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      // 6. Scroll Reveal sutil
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
